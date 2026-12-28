@@ -17,7 +17,7 @@
             }
             let access = try IETF.RFC.`6750`.Bearer(token: "invented")
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://www.googleapis.com")
-            Self.record("Google.Drive.client(access:origin:over:)", expected: 13) {
+            Self.record("Google.Drive.client(access:origin:over:)", expected: 11) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Google.Drive.client(access: access, origin: origin, over: network))
                 } catch {}
