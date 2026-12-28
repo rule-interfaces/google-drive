@@ -1,0 +1,23 @@
+{
+  "namespace": "Google.Drive",
+  "module": "Google Drive",
+  "spelling": {
+    "verb": ":"
+  },
+  "steps": {
+    "/apps/{appId}": "app",
+    "/drives/{driveId}": "drive",
+    "/files/{fileId}": "file",
+    "/files/{fileId}/accessproposals/{proposalId}": "accessProposal",
+    "/files/{fileId}/approvals/{approvalId}": "approval",
+    "/files/{fileId}/comments/{commentId}": "comment",
+    "/files/{fileId}/comments/{commentId}/replies/{replyId}": "reply",
+    "/files/{fileId}/permissions/{permissionId}": "permission",
+    "/files/{fileId}/revisions/{revisionId}": "revision",
+    "/operations/{name}": "operation",
+    "/teamdrives/{teamDriveId}": "teamDrive"
+  },
+  "operations": {
+    "DELETE /files/trash": "empty"
+  }
+}

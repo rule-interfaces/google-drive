@@ -1,0 +1,650 @@
+public import Coder
+import Coder_Macros
+public import IETF_RFC_3339
+public import IETF_RFC_4648
+public import JSON
+import JSON_IETF_RFC_3339
+import JSON_IETF_RFC_4648
+public import JSON_Macros
+
+extension Google.Drive {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct File: Hashable, Sendable, JSON.Coded {
+        @Named("appProperties")
+        public var appProperties: [String: String]?
+        public var capabilities: Google.Drive.File.Capabilities?
+        @Named("clientEncryptionDetails")
+        public var clientEncryptionDetails: Google.Drive.ClientEncryptionDetails?
+        @Named("contentHints")
+        public var contentHints: Google.Drive.File.ContentHints?
+        @Named("contentRestrictions")
+        public var contentRestrictions: [Google.Drive.ContentRestriction]?
+        @Named("copyRequiresWriterPermission")
+        public var copyRequiresWriterPermission: Bool?
+        @Named("createdTime")
+        public var createdTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var description: String?
+        @Named("downloadRestrictions")
+        public var downloadRestrictions: Google.Drive.DownloadRestrictionsMetadata?
+        @Named("driveId")
+        public var driveId: String?
+        @Named("explicitlyTrashed")
+        public var explicitlyTrashed: Bool?
+        @Named("exportLinks")
+        public var exportLinks: [String: String]?
+        @Named("fileExtension")
+        public var fileExtension: String?
+        @Named("folderColorRgb")
+        public var folderColorRgb: String?
+        @Named("fullFileExtension")
+        public var fullFileExtension: String?
+        @Named("hasAugmentedPermissions")
+        public var hasAugmentedPermissions: Bool?
+        @Named("hasThumbnail")
+        public var hasThumbnail: Bool?
+        @Named("headRevisionId")
+        public var headRevisionId: String?
+        @Named("iconLink")
+        public var iconLink: String?
+        public var id: String?
+        @Named("imageMediaMetadata")
+        public var imageMediaMetadata: Google.Drive.File.ImageMediaMetadata?
+        @Named("inheritedPermissionsDisabled")
+        public var inheritedPermissionsDisabled: Bool?
+        @Named("isAppAuthorized")
+        public var isAppAuthorized: Bool?
+        public var kind: String?
+        @Named("labelInfo")
+        public var labelInfo: Google.Drive.File.LabelInfo?
+        @Named("lastModifyingUser")
+        public var lastModifyingUser: Google.Drive.User?
+        @Named("linkShareMetadata")
+        public var linkShareMetadata: Google.Drive.File.LinkShareMetadata?
+        @Named("md5Checksum")
+        public var md5Checksum: String?
+        @Named("mimeType")
+        public var mimeType: String?
+        @Named("modifiedByMe")
+        public var modifiedByMe: Bool?
+        @Named("modifiedByMeTime")
+        public var modifiedByMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("modifiedTime")
+        public var modifiedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var name: String?
+        @Named("originalFilename")
+        public var originalFilename: String?
+        @Named("ownedByMe")
+        public var ownedByMe: Bool?
+        public var owners: [Google.Drive.User]?
+        public var parents: [String]?
+        @Named("permissionIds")
+        public var permissionIds: [String]?
+        public var permissions: [Google.Drive.Permission]?
+        public var properties: [String: String]?
+        @Named("quotaBytesUsed")
+        public var quotaBytesUsed: Coder::Coder.Text<Int64>?
+        @Named("resourceKey")
+        public var resourceKey: String?
+        @Named("sha1Checksum")
+        public var sha1Checksum: String?
+        @Named("sha256Checksum")
+        public var sha256Checksum: String?
+        public var shared: Bool?
+        @Named("sharedWithMeTime")
+        public var sharedWithMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("sharingUser")
+        public var sharingUser: Google.Drive.User?
+        @Named("shortcutDetails")
+        public var shortcutDetails: Google.Drive.File.ShortcutDetails?
+        public var size: Coder::Coder.Text<Int64>?
+        public var spaces: [String]?
+        public var starred: Bool?
+        @Named("teamDriveId")
+        public var teamDriveId: String?
+        @Named("thumbnailLink")
+        public var thumbnailLink: String?
+        @Named("thumbnailVersion")
+        public var thumbnailVersion: Coder::Coder.Text<Int64>?
+        public var trashed: Bool?
+        @Named("trashedTime")
+        public var trashedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("trashingUser")
+        public var trashingUser: Google.Drive.User?
+        public var version: Coder::Coder.Text<Int64>?
+        @Named("videoMediaMetadata")
+        public var videoMediaMetadata: Google.Drive.File.VideoMediaMetadata?
+        @Named("viewedByMe")
+        public var viewedByMe: Bool?
+        @Named("viewedByMeTime")
+        public var viewedByMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("viewersCanCopyContent")
+        public var viewersCanCopyContent: Bool?
+        @Named("webContentLink")
+        public var webContentLink: String?
+        @Named("webViewLink")
+        public var webViewLink: String?
+        @Named("writersCanShare")
+        public var writersCanShare: Bool?
+
+        @inline(never)
+        public init(
+            appProperties: [String: String]? = nil,
+            capabilities: Google.Drive.File.Capabilities? = nil,
+            clientEncryptionDetails: Google.Drive.ClientEncryptionDetails? = nil,
+            contentHints: Google.Drive.File.ContentHints? = nil,
+            contentRestrictions: [Google.Drive.ContentRestriction]? = nil,
+            copyRequiresWriterPermission: Bool? = nil,
+            createdTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            description: String? = nil,
+            downloadRestrictions: Google.Drive.DownloadRestrictionsMetadata? = nil,
+            driveId: String? = nil,
+            explicitlyTrashed: Bool? = nil,
+            exportLinks: [String: String]? = nil,
+            fileExtension: String? = nil,
+            folderColorRgb: String? = nil,
+            fullFileExtension: String? = nil,
+            hasAugmentedPermissions: Bool? = nil,
+            hasThumbnail: Bool? = nil,
+            headRevisionId: String? = nil,
+            iconLink: String? = nil,
+            id: String? = nil,
+            imageMediaMetadata: Google.Drive.File.ImageMediaMetadata? = nil,
+            inheritedPermissionsDisabled: Bool? = nil,
+            isAppAuthorized: Bool? = nil,
+            kind: String? = nil,
+            labelInfo: Google.Drive.File.LabelInfo? = nil,
+            lastModifyingUser: Google.Drive.User? = nil,
+            linkShareMetadata: Google.Drive.File.LinkShareMetadata? = nil,
+            md5Checksum: String? = nil,
+            mimeType: String? = nil,
+            modifiedByMe: Bool? = nil,
+            modifiedByMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            modifiedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            name: String? = nil,
+            originalFilename: String? = nil,
+            ownedByMe: Bool? = nil,
+            owners: [Google.Drive.User]? = nil,
+            parents: [String]? = nil,
+            permissionIds: [String]? = nil,
+            permissions: [Google.Drive.Permission]? = nil,
+            properties: [String: String]? = nil,
+            quotaBytesUsed: Coder::Coder.Text<Int64>? = nil,
+            resourceKey: String? = nil,
+            sha1Checksum: String? = nil,
+            sha256Checksum: String? = nil,
+            shared: Bool? = nil,
+            sharedWithMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            sharingUser: Google.Drive.User? = nil,
+            shortcutDetails: Google.Drive.File.ShortcutDetails? = nil,
+            size: Coder::Coder.Text<Int64>? = nil,
+            spaces: [String]? = nil,
+            starred: Bool? = nil,
+            teamDriveId: String? = nil,
+            thumbnailLink: String? = nil,
+            thumbnailVersion: Coder::Coder.Text<Int64>? = nil,
+            trashed: Bool? = nil,
+            trashedTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            trashingUser: Google.Drive.User? = nil,
+            version: Coder::Coder.Text<Int64>? = nil,
+            videoMediaMetadata: Google.Drive.File.VideoMediaMetadata? = nil,
+            viewedByMe: Bool? = nil,
+            viewedByMeTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            viewersCanCopyContent: Bool? = nil,
+            webContentLink: String? = nil,
+            webViewLink: String? = nil,
+            writersCanShare: Bool? = nil
+        ) {
+            self.appProperties = appProperties
+            self.capabilities = capabilities
+            self.clientEncryptionDetails = clientEncryptionDetails
+            self.contentHints = contentHints
+            self.contentRestrictions = contentRestrictions
+            self.copyRequiresWriterPermission = copyRequiresWriterPermission
+            self.createdTime = createdTime
+            self.description = description
+            self.downloadRestrictions = downloadRestrictions
+            self.driveId = driveId
+            self.explicitlyTrashed = explicitlyTrashed
+            self.exportLinks = exportLinks
+            self.fileExtension = fileExtension
+            self.folderColorRgb = folderColorRgb
+            self.fullFileExtension = fullFileExtension
+            self.hasAugmentedPermissions = hasAugmentedPermissions
+            self.hasThumbnail = hasThumbnail
+            self.headRevisionId = headRevisionId
+            self.iconLink = iconLink
+            self.id = id
+            self.imageMediaMetadata = imageMediaMetadata
+            self.inheritedPermissionsDisabled = inheritedPermissionsDisabled
+            self.isAppAuthorized = isAppAuthorized
+            self.kind = kind
+            self.labelInfo = labelInfo
+            self.lastModifyingUser = lastModifyingUser
+            self.linkShareMetadata = linkShareMetadata
+            self.md5Checksum = md5Checksum
+            self.mimeType = mimeType
+            self.modifiedByMe = modifiedByMe
+            self.modifiedByMeTime = modifiedByMeTime
+            self.modifiedTime = modifiedTime
+            self.name = name
+            self.originalFilename = originalFilename
+            self.ownedByMe = ownedByMe
+            self.owners = owners
+            self.parents = parents
+            self.permissionIds = permissionIds
+            self.permissions = permissions
+            self.properties = properties
+            self.quotaBytesUsed = quotaBytesUsed
+            self.resourceKey = resourceKey
+            self.sha1Checksum = sha1Checksum
+            self.sha256Checksum = sha256Checksum
+            self.shared = shared
+            self.sharedWithMeTime = sharedWithMeTime
+            self.sharingUser = sharingUser
+            self.shortcutDetails = shortcutDetails
+            self.size = size
+            self.spaces = spaces
+            self.starred = starred
+            self.teamDriveId = teamDriveId
+            self.thumbnailLink = thumbnailLink
+            self.thumbnailVersion = thumbnailVersion
+            self.trashed = trashed
+            self.trashedTime = trashedTime
+            self.trashingUser = trashingUser
+            self.version = version
+            self.videoMediaMetadata = videoMediaMetadata
+            self.viewedByMe = viewedByMe
+            self.viewedByMeTime = viewedByMeTime
+            self.viewersCanCopyContent = viewersCanCopyContent
+            self.webContentLink = webContentLink
+            self.webViewLink = webViewLink
+            self.writersCanShare = writersCanShare
+        }
+    }
+}
+
+extension Google.Drive.File.ContentHints {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Thumbnail: Hashable, Sendable, JSON.Coded {
+        public var image: IETF.RFC.`4648`.Base64.URL.Bytes?
+        @Named("mimeType")
+        public var mimeType: String?
+
+        public init(image: IETF.RFC.`4648`.Base64.URL.Bytes? = nil, mimeType: String? = nil) {
+            self.image = image
+            self.mimeType = mimeType
+        }
+    }
+}
+
+extension Google.Drive.File.ImageMediaMetadata {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Location: Hashable, Sendable, JSON.Coded {
+        public var altitude: Double?
+        public var latitude: Double?
+        public var longitude: Double?
+
+        public init(altitude: Double? = nil, latitude: Double? = nil, longitude: Double? = nil) {
+            self.altitude = altitude
+            self.latitude = latitude
+            self.longitude = longitude
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Capabilities: Hashable, Sendable, JSON.Coded {
+        @Named("canAcceptOwnership")
+        public var canAcceptOwnership: Bool?
+        @Named("canAccessViaGenAi")
+        public var canAccessViaGenAi: Bool?
+        @Named("canAddChildren")
+        public var canAddChildren: Bool?
+        @Named("canAddFolderFromAnotherDrive")
+        public var canAddFolderFromAnotherDrive: Bool?
+        @Named("canAddMyDriveParent")
+        public var canAddMyDriveParent: Bool?
+        @Named("canChangeCopyRequiresWriterPermission")
+        public var canChangeCopyRequiresWriterPermission: Bool?
+        @Named("canChangeItemDownloadRestriction")
+        public var canChangeItemDownloadRestriction: Bool?
+        @Named("canChangeSecurityUpdateEnabled")
+        public var canChangeSecurityUpdateEnabled: Bool?
+        @Named("canChangeViewersCanCopyContent")
+        public var canChangeViewersCanCopyContent: Bool?
+        @Named("canComment")
+        public var canComment: Bool?
+        @Named("canCopy")
+        public var canCopy: Bool?
+        @Named("canDelete")
+        public var canDelete: Bool?
+        @Named("canDeleteChildren")
+        public var canDeleteChildren: Bool?
+        @Named("canDisableInheritedPermissions")
+        public var canDisableInheritedPermissions: Bool?
+        @Named("canDownload")
+        public var canDownload: Bool?
+        @Named("canEdit")
+        public var canEdit: Bool?
+        @Named("canEnableInheritedPermissions")
+        public var canEnableInheritedPermissions: Bool?
+        @Named("canListChildren")
+        public var canListChildren: Bool?
+        @Named("canModifyContent")
+        public var canModifyContent: Bool?
+        @Named("canModifyContentRestriction")
+        public var canModifyContentRestriction: Bool?
+        @Named("canModifyEditorContentRestriction")
+        public var canModifyEditorContentRestriction: Bool?
+        @Named("canModifyLabels")
+        public var canModifyLabels: Bool?
+        @Named("canModifyOwnerContentRestriction")
+        public var canModifyOwnerContentRestriction: Bool?
+        @Named("canMoveChildrenOutOfDrive")
+        public var canMoveChildrenOutOfDrive: Bool?
+        @Named("canMoveChildrenOutOfTeamDrive")
+        public var canMoveChildrenOutOfTeamDrive: Bool?
+        @Named("canMoveChildrenWithinDrive")
+        public var canMoveChildrenWithinDrive: Bool?
+        @Named("canMoveChildrenWithinTeamDrive")
+        public var canMoveChildrenWithinTeamDrive: Bool?
+        @Named("canMoveItemIntoTeamDrive")
+        public var canMoveItemIntoTeamDrive: Bool?
+        @Named("canMoveItemOutOfDrive")
+        public var canMoveItemOutOfDrive: Bool?
+        @Named("canMoveItemOutOfTeamDrive")
+        public var canMoveItemOutOfTeamDrive: Bool?
+        @Named("canMoveItemWithinDrive")
+        public var canMoveItemWithinDrive: Bool?
+        @Named("canMoveItemWithinTeamDrive")
+        public var canMoveItemWithinTeamDrive: Bool?
+        @Named("canMoveTeamDriveItem")
+        public var canMoveTeamDriveItem: Bool?
+        @Named("canReadDrive")
+        public var canReadDrive: Bool?
+        @Named("canReadLabels")
+        public var canReadLabels: Bool?
+        @Named("canReadRevisions")
+        public var canReadRevisions: Bool?
+        @Named("canReadTeamDrive")
+        public var canReadTeamDrive: Bool?
+        @Named("canRemoveChildren")
+        public var canRemoveChildren: Bool?
+        @Named("canRemoveContentRestriction")
+        public var canRemoveContentRestriction: Bool?
+        @Named("canRemoveMyDriveParent")
+        public var canRemoveMyDriveParent: Bool?
+        @Named("canRename")
+        public var canRename: Bool?
+        @Named("canShare")
+        public var canShare: Bool?
+        @Named("canStartApproval")
+        public var canStartApproval: Bool?
+        @Named("canTrash")
+        public var canTrash: Bool?
+        @Named("canTrashChildren")
+        public var canTrashChildren: Bool?
+        @Named("canUntrash")
+        public var canUntrash: Bool?
+
+        public init(
+            canAcceptOwnership: Bool? = nil,
+            canAccessViaGenAi: Bool? = nil,
+            canAddChildren: Bool? = nil,
+            canAddFolderFromAnotherDrive: Bool? = nil,
+            canAddMyDriveParent: Bool? = nil,
+            canChangeCopyRequiresWriterPermission: Bool? = nil,
+            canChangeItemDownloadRestriction: Bool? = nil,
+            canChangeSecurityUpdateEnabled: Bool? = nil,
+            canChangeViewersCanCopyContent: Bool? = nil,
+            canComment: Bool? = nil,
+            canCopy: Bool? = nil,
+            canDelete: Bool? = nil,
+            canDeleteChildren: Bool? = nil,
+            canDisableInheritedPermissions: Bool? = nil,
+            canDownload: Bool? = nil,
+            canEdit: Bool? = nil,
+            canEnableInheritedPermissions: Bool? = nil,
+            canListChildren: Bool? = nil,
+            canModifyContent: Bool? = nil,
+            canModifyContentRestriction: Bool? = nil,
+            canModifyEditorContentRestriction: Bool? = nil,
+            canModifyLabels: Bool? = nil,
+            canModifyOwnerContentRestriction: Bool? = nil,
+            canMoveChildrenOutOfDrive: Bool? = nil,
+            canMoveChildrenOutOfTeamDrive: Bool? = nil,
+            canMoveChildrenWithinDrive: Bool? = nil,
+            canMoveChildrenWithinTeamDrive: Bool? = nil,
+            canMoveItemIntoTeamDrive: Bool? = nil,
+            canMoveItemOutOfDrive: Bool? = nil,
+            canMoveItemOutOfTeamDrive: Bool? = nil,
+            canMoveItemWithinDrive: Bool? = nil,
+            canMoveItemWithinTeamDrive: Bool? = nil,
+            canMoveTeamDriveItem: Bool? = nil,
+            canReadDrive: Bool? = nil,
+            canReadLabels: Bool? = nil,
+            canReadRevisions: Bool? = nil,
+            canReadTeamDrive: Bool? = nil,
+            canRemoveChildren: Bool? = nil,
+            canRemoveContentRestriction: Bool? = nil,
+            canRemoveMyDriveParent: Bool? = nil,
+            canRename: Bool? = nil,
+            canShare: Bool? = nil,
+            canStartApproval: Bool? = nil,
+            canTrash: Bool? = nil,
+            canTrashChildren: Bool? = nil,
+            canUntrash: Bool? = nil
+        ) {
+            self.canAcceptOwnership = canAcceptOwnership
+            self.canAccessViaGenAi = canAccessViaGenAi
+            self.canAddChildren = canAddChildren
+            self.canAddFolderFromAnotherDrive = canAddFolderFromAnotherDrive
+            self.canAddMyDriveParent = canAddMyDriveParent
+            self.canChangeCopyRequiresWriterPermission = canChangeCopyRequiresWriterPermission
+            self.canChangeItemDownloadRestriction = canChangeItemDownloadRestriction
+            self.canChangeSecurityUpdateEnabled = canChangeSecurityUpdateEnabled
+            self.canChangeViewersCanCopyContent = canChangeViewersCanCopyContent
+            self.canComment = canComment
+            self.canCopy = canCopy
+            self.canDelete = canDelete
+            self.canDeleteChildren = canDeleteChildren
+            self.canDisableInheritedPermissions = canDisableInheritedPermissions
+            self.canDownload = canDownload
+            self.canEdit = canEdit
+            self.canEnableInheritedPermissions = canEnableInheritedPermissions
+            self.canListChildren = canListChildren
+            self.canModifyContent = canModifyContent
+            self.canModifyContentRestriction = canModifyContentRestriction
+            self.canModifyEditorContentRestriction = canModifyEditorContentRestriction
+            self.canModifyLabels = canModifyLabels
+            self.canModifyOwnerContentRestriction = canModifyOwnerContentRestriction
+            self.canMoveChildrenOutOfDrive = canMoveChildrenOutOfDrive
+            self.canMoveChildrenOutOfTeamDrive = canMoveChildrenOutOfTeamDrive
+            self.canMoveChildrenWithinDrive = canMoveChildrenWithinDrive
+            self.canMoveChildrenWithinTeamDrive = canMoveChildrenWithinTeamDrive
+            self.canMoveItemIntoTeamDrive = canMoveItemIntoTeamDrive
+            self.canMoveItemOutOfDrive = canMoveItemOutOfDrive
+            self.canMoveItemOutOfTeamDrive = canMoveItemOutOfTeamDrive
+            self.canMoveItemWithinDrive = canMoveItemWithinDrive
+            self.canMoveItemWithinTeamDrive = canMoveItemWithinTeamDrive
+            self.canMoveTeamDriveItem = canMoveTeamDriveItem
+            self.canReadDrive = canReadDrive
+            self.canReadLabels = canReadLabels
+            self.canReadRevisions = canReadRevisions
+            self.canReadTeamDrive = canReadTeamDrive
+            self.canRemoveChildren = canRemoveChildren
+            self.canRemoveContentRestriction = canRemoveContentRestriction
+            self.canRemoveMyDriveParent = canRemoveMyDriveParent
+            self.canRename = canRename
+            self.canShare = canShare
+            self.canStartApproval = canStartApproval
+            self.canTrash = canTrash
+            self.canTrashChildren = canTrashChildren
+            self.canUntrash = canUntrash
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ContentHints: Hashable, Sendable, JSON.Coded {
+        @Named("indexableText")
+        public var indexableText: String?
+        public var thumbnail: Google.Drive.File.ContentHints.Thumbnail?
+
+        public init(indexableText: String? = nil, thumbnail: Google.Drive.File.ContentHints.Thumbnail? = nil) {
+            self.indexableText = indexableText
+            self.thumbnail = thumbnail
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ImageMediaMetadata: Hashable, Sendable, JSON.Coded {
+        public var aperture: Double?
+        @Named("cameraMake")
+        public var cameraMake: String?
+        @Named("cameraModel")
+        public var cameraModel: String?
+        @Named("colorSpace")
+        public var colorSpace: String?
+        @Named("exposureBias")
+        public var exposureBias: Double?
+        @Named("exposureMode")
+        public var exposureMode: String?
+        @Named("exposureTime")
+        public var exposureTime: Double?
+        @Named("flashUsed")
+        public var flashUsed: Bool?
+        @Named("focalLength")
+        public var focalLength: Double?
+        public var height: Int32?
+        @Named("isoSpeed")
+        public var isoSpeed: Int32?
+        public var lens: String?
+        public var location: Google.Drive.File.ImageMediaMetadata.Location?
+        @Named("maxApertureValue")
+        public var maxApertureValue: Double?
+        @Named("meteringMode")
+        public var meteringMode: String?
+        public var rotation: Int32?
+        public var sensor: String?
+        @Named("subjectDistance")
+        public var subjectDistance: Int32?
+        public var time: String?
+        @Named("whiteBalance")
+        public var whiteBalance: String?
+        public var width: Int32?
+
+        public init(
+            aperture: Double? = nil,
+            cameraMake: String? = nil,
+            cameraModel: String? = nil,
+            colorSpace: String? = nil,
+            exposureBias: Double? = nil,
+            exposureMode: String? = nil,
+            exposureTime: Double? = nil,
+            flashUsed: Bool? = nil,
+            focalLength: Double? = nil,
+            height: Int32? = nil,
+            isoSpeed: Int32? = nil,
+            lens: String? = nil,
+            location: Google.Drive.File.ImageMediaMetadata.Location? = nil,
+            maxApertureValue: Double? = nil,
+            meteringMode: String? = nil,
+            rotation: Int32? = nil,
+            sensor: String? = nil,
+            subjectDistance: Int32? = nil,
+            time: String? = nil,
+            whiteBalance: String? = nil,
+            width: Int32? = nil
+        ) {
+            self.aperture = aperture
+            self.cameraMake = cameraMake
+            self.cameraModel = cameraModel
+            self.colorSpace = colorSpace
+            self.exposureBias = exposureBias
+            self.exposureMode = exposureMode
+            self.exposureTime = exposureTime
+            self.flashUsed = flashUsed
+            self.focalLength = focalLength
+            self.height = height
+            self.isoSpeed = isoSpeed
+            self.lens = lens
+            self.location = location
+            self.maxApertureValue = maxApertureValue
+            self.meteringMode = meteringMode
+            self.rotation = rotation
+            self.sensor = sensor
+            self.subjectDistance = subjectDistance
+            self.time = time
+            self.whiteBalance = whiteBalance
+            self.width = width
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LabelInfo: Hashable, Sendable, JSON.Coded {
+        public var labels: [Google.Drive.Label]?
+
+        public init(labels: [Google.Drive.Label]? = nil) {
+            self.labels = labels
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct LinkShareMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("securityUpdateEligible")
+        public var securityUpdateEligible: Bool?
+        @Named("securityUpdateEnabled")
+        public var securityUpdateEnabled: Bool?
+
+        public init(securityUpdateEligible: Bool? = nil, securityUpdateEnabled: Bool? = nil) {
+            self.securityUpdateEligible = securityUpdateEligible
+            self.securityUpdateEnabled = securityUpdateEnabled
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ShortcutDetails: Hashable, Sendable, JSON.Coded {
+        @Named("targetId")
+        public var targetId: String?
+        @Named("targetMimeType")
+        public var targetMimeType: String?
+        @Named("targetResourceKey")
+        public var targetResourceKey: String?
+        @Named("targetUrl")
+        public var targetUrl: String?
+
+        public init(targetId: String? = nil, targetMimeType: String? = nil, targetResourceKey: String? = nil, targetUrl: String? = nil) {
+            self.targetId = targetId
+            self.targetMimeType = targetMimeType
+            self.targetResourceKey = targetResourceKey
+            self.targetUrl = targetUrl
+        }
+    }
+}
+
+extension Google.Drive.File {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct VideoMediaMetadata: Hashable, Sendable, JSON.Coded {
+        @Named("durationMillis")
+        public var durationMillis: Coder::Coder.Text<Int64>?
+        public var height: Int32?
+        public var width: Int32?
+
+        public init(durationMillis: Coder::Coder.Text<Int64>? = nil, height: Int32? = nil, width: Int32? = nil) {
+            self.durationMillis = durationMillis
+            self.height = height
+            self.width = width
+        }
+    }
+}
