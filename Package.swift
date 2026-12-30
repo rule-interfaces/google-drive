@@ -49,6 +49,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6750", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -68,6 +69,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 4648", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
