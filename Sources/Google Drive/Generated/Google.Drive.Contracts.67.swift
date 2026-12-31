@@ -13,32 +13,40 @@ extension Google.Drive.Path.File {
 }
 
 extension Google.Drive.Path.File.Approval {
-    public func approve(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.ApproveQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Approve
-    ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.approve(fileId: self.fileId, approvalId: self.approvalId, query, request)
+    public func approve(fields: String? = nil, message: String? = nil) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
+        try await self.contract.files.approvals.approve(
+            fileId: self.fileId,
+            approvalId: self.approvalId,
+            GoogleDriveContracts.API.Files.Approvals.Request.ApproveQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Approve(message: message)
+        )
     }
 
-    public func cancel(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.CancelQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Cancel
-    ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.cancel(fileId: self.fileId, approvalId: self.approvalId, query, request)
+    public func cancel(fields: String? = nil, message: String? = nil) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
+        try await self.contract.files.approvals.cancel(
+            fileId: self.fileId,
+            approvalId: self.approvalId,
+            GoogleDriveContracts.API.Files.Approvals.Request.CancelQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Cancel(message: message)
+        )
     }
 
-    public func comment(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.CommentQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Comment
-    ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.comment(fileId: self.fileId, approvalId: self.approvalId, query, request)
+    public func comment(message: String, fields: String? = nil) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
+        try await self.contract.files.approvals.comment(
+            fileId: self.fileId,
+            approvalId: self.approvalId,
+            GoogleDriveContracts.API.Files.Approvals.Request.CommentQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Comment(message: message)
+        )
     }
 
-    public func decline(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.DeclineQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Decline
-    ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.decline(fileId: self.fileId, approvalId: self.approvalId, query, request)
+    public func decline(fields: String? = nil, message: String? = nil) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
+        try await self.contract.files.approvals.decline(
+            fileId: self.fileId,
+            approvalId: self.approvalId,
+            GoogleDriveContracts.API.Files.Approvals.Request.DeclineQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Decline(message: message)
+        )
     }
 
     public func get(fields: String? = nil) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
@@ -46,9 +54,16 @@ extension Google.Drive.Path.File.Approval {
     }
 
     public func reassign(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.ReassignQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Reassign
+        fields: String? = nil,
+        addReviewers: [Google.Drive.AddReviewer]? = nil,
+        message: String? = nil,
+        replaceReviewers: [Google.Drive.ReplaceReviewer]? = nil
     ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.reassign(fileId: self.fileId, approvalId: self.approvalId, query, request)
+        try await self.contract.files.approvals.reassign(
+            fileId: self.fileId,
+            approvalId: self.approvalId,
+            GoogleDriveContracts.API.Files.Approvals.Request.ReassignQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Reassign(addReviewers: addReviewers, message: message, replaceReviewers: replaceReviewers)
+        )
     }
 }

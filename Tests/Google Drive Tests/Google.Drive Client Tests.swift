@@ -73,7 +73,7 @@
             let drive = try Self.drive(answering: record) { _ in
                 HTTP.Router.Response(status: .partialContent, headers: [], content: Self.bytes("Hell"))
             }
-            let bytes = try await drive.file("1").download.media(.init(), .init(range: "bytes=0-3"))
+            let bytes = try await drive.file("1").download.media(range: "bytes=0-3")
             #expect(bytes == Self.bytes("Hell"))
             let request = try #require(record.asked.withLock { $0.first })
             #expect(request.method == .get)
@@ -101,7 +101,7 @@
             let drive = try Self.drive(answering: record) { _ in
                 HTTP.Router.Response(status: .ok, headers: [], content: Self.bytes(#"{"id":"1","name":"b.txt"}"#))
             }
-            let file = try await drive.file("1").update(.init(addParents: "2"), .init(name: "b.txt"))
+            let file = try await drive.file("1").update(addParents: "2", name: "b.txt")
             #expect(file.name == "b.txt")
             let request = try #require(record.asked.withLock { $0.first })
             #expect(request.method == .patch)

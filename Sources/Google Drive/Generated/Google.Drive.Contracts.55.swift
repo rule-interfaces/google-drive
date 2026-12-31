@@ -16,16 +16,44 @@ extension Google.Drive.Path.File {
 
 extension Google.Drive.Path.File.Download {
     public func media(
-        _ query: GoogleDriveContracts.API.Files.Download.Request.MediaQuery,
-        _ headers: GoogleDriveContracts.API.Files.Download.Request.MediaHeaders
+        acknowledgeAbuse: Bool? = nil,
+        includeLabels: String? = nil,
+        includePermissionsForView: String? = nil,
+        supportsAllDrives: Bool? = nil,
+        supportsTeamDrives: Bool? = nil,
+        range: String? = nil
     ) async throws(Google.Drive.Failure) -> [Byte] {
-        try await self.contract.files.download.media(fileId: self.fileId, query, headers).body
+        try await self.contract.files.download.media(
+            fileId: self.fileId,
+            GoogleDriveContracts.API.Files.Download.Request.MediaQuery(
+                acknowledgeAbuse: acknowledgeAbuse,
+                includeLabels: includeLabels,
+                includePermissionsForView: includePermissionsForView,
+                supportsAllDrives: supportsAllDrives,
+                supportsTeamDrives: supportsTeamDrives
+            ),
+            GoogleDriveContracts.API.Files.Download.Request.MediaHeaders(range: range)
+        ).body
     }
 
     public func mediaReply(
-        _ query: GoogleDriveContracts.API.Files.Download.Request.MediaQuery,
-        _ headers: GoogleDriveContracts.API.Files.Download.Request.MediaHeaders
+        acknowledgeAbuse: Bool? = nil,
+        includeLabels: String? = nil,
+        includePermissionsForView: String? = nil,
+        supportsAllDrives: Bool? = nil,
+        supportsTeamDrives: Bool? = nil,
+        range: String? = nil
     ) async throws(Google.Drive.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
-        try await self.contract.files.download.media(fileId: self.fileId, query, headers)
+        try await self.contract.files.download.media(
+            fileId: self.fileId,
+            GoogleDriveContracts.API.Files.Download.Request.MediaQuery(
+                acknowledgeAbuse: acknowledgeAbuse,
+                includeLabels: includeLabels,
+                includePermissionsForView: includePermissionsForView,
+                supportsAllDrives: supportsAllDrives,
+                supportsTeamDrives: supportsTeamDrives
+            ),
+            GoogleDriveContracts.API.Files.Download.Request.MediaHeaders(range: range)
+        )
     }
 }

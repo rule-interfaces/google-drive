@@ -132,7 +132,7 @@ extension GoogleDriveContracts.API.Files.Resumable.Request {
 }
 
 extension GoogleDriveContracts.API.Files.Resumable.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -453,7 +453,7 @@ extension GoogleDriveContracts.API.Files.Resumable.Request {
 }
 
 extension GoogleDriveContracts.API.Files.Resumable.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xUploadContentType: String?
         public var xUploadContentLength: Int64?
 
@@ -725,7 +725,7 @@ extension GoogleDriveContracts.API.Files.Resumable {
 }
 
 extension GoogleDriveContracts.API.Files.Resumable.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {
@@ -735,7 +735,7 @@ extension GoogleDriveContracts.API.Files.Resumable.Reply {
 }
 
 extension GoogleDriveContracts.API.Files.Resumable.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var location: String
 
         public init(location: String) {

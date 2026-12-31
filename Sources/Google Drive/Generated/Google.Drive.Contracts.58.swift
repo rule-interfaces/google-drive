@@ -1,4 +1,6 @@
+public import Coder
 public import Google_Drive_Types
+public import IETF_RFC_3339
 
 extension Google.Drive.Path.File {
     public struct Approvals: Sendable {
@@ -17,9 +19,23 @@ extension Google.Drive.Path.File.Approvals {
     }
 
     public func start(
-        _ query: GoogleDriveContracts.API.Files.Approvals.Request.StartQuery,
-        _ request: GoogleDriveContracts.API.Files.Approvals.Request.Start
+        reviewerEmails: [String],
+        fields: String? = nil,
+        dueTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        fileContentChangeBehavior: GoogleDriveContracts.API.Files.Approvals.Request.Start.FileContentChangeBehavior? = nil,
+        lockFile: Bool? = nil,
+        message: String? = nil
     ) async throws(Google.Drive.Failure) -> Google.Drive.Approval {
-        try await self.contract.files.approvals.start(fileId: self.fileId, query, request)
+        try await self.contract.files.approvals.start(
+            fileId: self.fileId,
+            GoogleDriveContracts.API.Files.Approvals.Request.StartQuery(fields: fields),
+            GoogleDriveContracts.API.Files.Approvals.Request.Start(
+                reviewerEmails: reviewerEmails,
+                dueTime: dueTime,
+                fileContentChangeBehavior: fileContentChangeBehavior,
+                lockFile: lockFile,
+                message: message
+            )
+        )
     }
 }

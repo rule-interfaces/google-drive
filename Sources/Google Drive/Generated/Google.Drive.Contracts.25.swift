@@ -65,7 +65,7 @@ extension GoogleDriveContracts.API.Resumable.Files.Create {
 }
 
 extension GoogleDriveContracts.API.Resumable.Files.Create.Request {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var contentRange: String?
 
         public init(contentRange: String? = nil) {
@@ -79,7 +79,7 @@ extension GoogleDriveContracts.API.Resumable.Files.Create {
 }
 
 extension GoogleDriveContracts.API.Resumable.Files.Create.Reply {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {

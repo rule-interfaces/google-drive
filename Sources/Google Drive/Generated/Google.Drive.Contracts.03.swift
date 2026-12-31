@@ -62,7 +62,7 @@ extension GoogleDriveContracts.API.Files.Revisions.Download.Request {
 }
 
 extension GoogleDriveContracts.API.Files.Revisions.Download.Request {
-    public struct MediaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct MediaHeaders: Hashable, HTTP.Header.Record {
         public var range: String?
 
         public init(range: String? = nil) {

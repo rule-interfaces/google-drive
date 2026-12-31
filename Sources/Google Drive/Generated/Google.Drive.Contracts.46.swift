@@ -1,4 +1,6 @@
+public import Coder
 public import Google_Drive_Types
+public import IETF_RFC_3339
 
 extension Google.Drive.Path {
     public struct Drives: Sendable {
@@ -24,9 +26,37 @@ extension Google.Drive.Path.Drives {
     }
 
     public func create(
-        _ query: GoogleDriveContracts.API.Drives.Request.CreateQuery,
-        _ request: GoogleDriveContracts.API.Drives.Request.Create
+        requestId: String,
+        fields: String? = nil,
+        backgroundImageFile: GoogleDriveContracts.API.Drives.Request.Create.BackgroundImageFile? = nil,
+        backgroundImageLink: String? = nil,
+        capabilities: GoogleDriveContracts.API.Drives.Request.Create.Capabilities? = nil,
+        colorRgb: String? = nil,
+        createdTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        hidden: Bool? = nil,
+        id: String? = nil,
+        kind: String? = nil,
+        name: String? = nil,
+        orgUnitId: String? = nil,
+        restrictions: GoogleDriveContracts.API.Drives.Request.Create.Restrictions? = nil,
+        themeId: String? = nil
     ) async throws(Google.Drive.Failure) -> Google.Drive.Drive {
-        try await self.contract.drives.create(query, request)
+        try await self.contract.drives.create(
+            GoogleDriveContracts.API.Drives.Request.CreateQuery(requestId: requestId, fields: fields),
+            GoogleDriveContracts.API.Drives.Request.Create(
+                backgroundImageFile: backgroundImageFile,
+                backgroundImageLink: backgroundImageLink,
+                capabilities: capabilities,
+                colorRgb: colorRgb,
+                createdTime: createdTime,
+                hidden: hidden,
+                id: id,
+                kind: kind,
+                name: name,
+                orgUnitId: orgUnitId,
+                restrictions: restrictions,
+                themeId: themeId
+            )
+        )
     }
 }

@@ -16,17 +16,21 @@ extension Google.Drive.Path.File.Revision {
 }
 
 extension Google.Drive.Path.File.Revision.Download {
-    public func media(
-        _ query: GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaQuery,
-        _ headers: GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaHeaders
-    ) async throws(Google.Drive.Failure) -> [Byte] {
-        try await self.contract.files.revisions.download.media(fileId: self.fileId, revisionId: self.revisionId, query, headers).body
+    public func media(acknowledgeAbuse: Bool? = nil, range: String? = nil) async throws(Google.Drive.Failure) -> [Byte] {
+        try await self.contract.files.revisions.download.media(
+            fileId: self.fileId,
+            revisionId: self.revisionId,
+            GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaQuery(acknowledgeAbuse: acknowledgeAbuse),
+            GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaHeaders(range: range)
+        ).body
     }
 
-    public func mediaReply(
-        _ query: GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaQuery,
-        _ headers: GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaHeaders
-    ) async throws(Google.Drive.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
-        try await self.contract.files.revisions.download.media(fileId: self.fileId, revisionId: self.revisionId, query, headers)
+    public func mediaReply(acknowledgeAbuse: Bool? = nil, range: String? = nil) async throws(Google.Drive.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, [Byte]> {
+        try await self.contract.files.revisions.download.media(
+            fileId: self.fileId,
+            revisionId: self.revisionId,
+            GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaQuery(acknowledgeAbuse: acknowledgeAbuse),
+            GoogleDriveContracts.API.Files.Revisions.Download.Request.MediaHeaders(range: range)
+        )
     }
 }

@@ -1,4 +1,6 @@
+public import Coder
 public import Google_Drive_Types
+public import IETF_RFC_3339
 
 extension Google.Drive.Path.File {
     public struct Permissions: Sendable {
@@ -36,9 +38,65 @@ extension Google.Drive.Path.File.Permissions {
     }
 
     public func create(
-        _ query: GoogleDriveContracts.API.Files.Permissions.Request.CreateQuery,
-        _ request: GoogleDriveContracts.API.Files.Permissions.Request.Create
+        emailMessage: String? = nil,
+        enforceExpansiveAccess: Bool? = nil,
+        enforceSingleParent: Bool? = nil,
+        moveToNewOwnersRoot: Bool? = nil,
+        sendNotificationEmail: Bool? = nil,
+        supportsAllDrives: Bool? = nil,
+        supportsTeamDrives: Bool? = nil,
+        transferOwnership: Bool? = nil,
+        useDomainAdminAccess: Bool? = nil,
+        fields: String? = nil,
+        allowFileDiscovery: Bool? = nil,
+        deleted: Bool? = nil,
+        displayName: String? = nil,
+        domain: String? = nil,
+        emailAddress: String? = nil,
+        expirationTime: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+        id: String? = nil,
+        inheritedPermissionsDisabled: Bool? = nil,
+        kind: String? = nil,
+        pendingOwner: Bool? = nil,
+        permissionDetails: [GoogleDriveContracts.API.Files.Permissions.Request.Create.PermissionDetails]? = nil,
+        photoLink: String? = nil,
+        role: String? = nil,
+        teamDrivePermissionDetails: [GoogleDriveContracts.API.Files.Permissions.Request.Create.TeamDrivePermissionDetails]? = nil,
+        type: String? = nil,
+        view: String? = nil
     ) async throws(Google.Drive.Failure) -> Google.Drive.Permission {
-        try await self.contract.files.permissions.create(fileId: self.fileId, query, request)
+        try await self.contract.files.permissions.create(
+            fileId: self.fileId,
+            GoogleDriveContracts.API.Files.Permissions.Request.CreateQuery(
+                emailMessage: emailMessage,
+                enforceExpansiveAccess: enforceExpansiveAccess,
+                enforceSingleParent: enforceSingleParent,
+                moveToNewOwnersRoot: moveToNewOwnersRoot,
+                sendNotificationEmail: sendNotificationEmail,
+                supportsAllDrives: supportsAllDrives,
+                supportsTeamDrives: supportsTeamDrives,
+                transferOwnership: transferOwnership,
+                useDomainAdminAccess: useDomainAdminAccess,
+                fields: fields
+            ),
+            GoogleDriveContracts.API.Files.Permissions.Request.Create(
+                allowFileDiscovery: allowFileDiscovery,
+                deleted: deleted,
+                displayName: displayName,
+                domain: domain,
+                emailAddress: emailAddress,
+                expirationTime: expirationTime,
+                id: id,
+                inheritedPermissionsDisabled: inheritedPermissionsDisabled,
+                kind: kind,
+                pendingOwner: pendingOwner,
+                permissionDetails: permissionDetails,
+                photoLink: photoLink,
+                role: role,
+                teamDrivePermissionDetails: teamDrivePermissionDetails,
+                type: type,
+                view: view
+            )
+        )
     }
 }
