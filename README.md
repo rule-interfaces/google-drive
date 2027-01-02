@@ -13,6 +13,20 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Google Drive HTTP Client", package: "google-drive")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Google Drive Test Support", package: "google-drive")`
 
+## Start
+
+Uploads, downloads and exports of a file, with the chain from `Google.Drive.Path(api)`:
+
+- at once: `.files.upload.create(query, .init(bytes, as: type))`;
+- at once with its metadata: `.files.upload.multipart(query, .init(root: .init(name: "a.txt"), media: .init(type: type, content: bytes)))`;
+- resumable: `.files.resumable.createReply(query, headers, metadata)` gives the session's address in `headers.location`, and `.resumable.files.create.send(url:_:_:)` sends a part with `Content-Range`. The reply is the file once the upload is whole, and before that status 308 with the header `Range`;
+- download: `.file(id).download.media(query, .init(range: "bytes=0-1023"))`;
+- export of a Google document: `.file(id).export.get(mimeType: "text/csv")`.
+
+Drive gives few properties unless `fields` names them, and `about.get` and the calls for comments refuse a request without it.
+
+`swift run --traits Generator "Google Drive Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
+
 ## Products
 
 - `Google Drive` (library)
@@ -201,20 +215,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - Batch requests to `batch/drive/v3`.
 - Signing in: the client takes an access token, and [google-identity](https://github.com/rule-interfaces/google-identity) gives one.
 
-Uploads, downloads and exports of a file, with the chain from `Google.Drive.Path(api)`:
-
-- at once: `.files.upload.create(query, .init(bytes, as: type))`;
-- at once with its metadata: `.files.upload.multipart(query, .init(root: .init(name: "a.txt"), media: .init(type: type, content: bytes)))`;
-- resumable: `.files.resumable.createReply(query, headers, metadata)` gives the session's address in `headers.location`, and `.resumable.files.create.send(url:_:_:)` sends a part with `Content-Range`. The reply is the file once the upload is whole, and before that status 308 with the header `Range`;
-- download: `.file(id).download.media(query, .init(range: "bytes=0-1023"))`;
-- export of a Google document: `.file(id).export.get(mimeType: "text/csv")`.
-
-Drive gives few properties unless `fields` names them, and `about.get` and the calls for comments refuse a request without it.
-
 ## Notice
 
 This package is independent of Google: it is not made, checked or endorsed by the company.
 
 The files in the `Generated` folders are written by [rule-codes/openapi](https://github.com/rule-codes/openapi) from `Tests/Fixtures/openapi.json`, which [rule-codes/google-discovery](https://github.com/rule-codes/google-discovery) makes from Google's own description of the API. That description, `Tests/Fixtures/discovery.json`, is [`discoveries/drive.v3.json`](https://github.com/googleapis/discovery-artifact-manager/blob/master/discoveries/drive.v3.json) of googleapis/discovery-artifact-manager, unchanged by us. The weekly update copies it again, so the history of the file says when its copy was made. It keeps its own licence, Apache 2.0 (`Tests/Fixtures/LICENSE`); the AGPL and the commercial licence cover only what we add.
-
-`swift run --traits Generator "Google Drive Generator" generate` writes the files again, and `coverage` in its place lists what is missing.
