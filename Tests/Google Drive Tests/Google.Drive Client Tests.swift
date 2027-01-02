@@ -32,10 +32,10 @@
             return Google.Drive.Path(Google.Drive.API(over: try Google.Drive.client(access: access, over: network)))
         }
 
-        static func bytes(_ text: String) -> [Byte] { text.utf8.map(Byte.init(bitPattern:)) }
+        static func bytes(_ text: String) -> [Byte] { [Byte](utf8: text) }
 
         static func text(_ request: HTTP.Router.Request) -> String {
-            String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+            String(decoding: request.content ?? [], as: UTF8.self)
         }
 
         @Test
