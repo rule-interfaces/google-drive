@@ -7695,17 +7695,17 @@
               },
               "width": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The width of the cropped image in the closed range of 0 to 1. This value represents the width of the cropped image divided by the width of the entire image. The height is computed by applying a width to height aspect ratio of 80 to 9. The resulting image must be at least 1280 pixels wide and 144 pixels high."
               },
               "xCoordinate": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The X coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the horizontal distance from the left side of the entire image to the left side of the cropping area divided by the width of the entire image."
               },
               "yCoordinate": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The Y coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the vertical distance from the top side of the entire image to the top side of the cropping area divided by the height of the entire image."
               }
             },
@@ -8209,7 +8209,7 @@
             "properties": {
               "aperture": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "Output only. The aperture used to create the photo (f-number)."
               },
               "cameraMake": {
@@ -8226,7 +8226,7 @@
               },
               "exposureBias": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "Output only. The exposure bias of the photo (APEX value)."
               },
               "exposureMode": {
@@ -8235,7 +8235,7 @@
               },
               "exposureTime": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "Output only. The length of the exposure, in seconds."
               },
               "flashUsed": {
@@ -8244,7 +8244,7 @@
               },
               "focalLength": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "Output only. The focal length used to create the photo, in millimeters."
               },
               "height": {
@@ -8266,17 +8266,17 @@
                 "properties": {
                   "altitude": {
                     "type": "number",
-                    "format": "double",
+                    "format": "google-double",
                     "description": "Output only. The altitude stored in the image."
                   },
                   "latitude": {
                     "type": "number",
-                    "format": "double",
+                    "format": "google-double",
                     "description": "Output only. The latitude stored in the image."
                   },
                   "longitude": {
                     "type": "number",
-                    "format": "double",
+                    "format": "google-double",
                     "description": "Output only. The longitude stored in the image."
                   }
                 },
@@ -8284,7 +8284,7 @@
               },
               "maxApertureValue": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "Output only. The smallest f-number of the lens at the focal length used to create the photo (APEX value)."
               },
               "meteringMode": {
@@ -9423,17 +9423,17 @@
               },
               "width": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The width of the cropped image in the closed range of 0 to 1. This value represents the width of the cropped image divided by the width of the entire image. The height is computed by applying a width to height aspect ratio of 80 to 9. The resulting image must be at least 1280 pixels wide and 144 pixels high."
               },
               "xCoordinate": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The X coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the horizontal distance from the left side of the entire image to the left side of the cropping area divided by the width of the entire image."
               },
               "yCoordinate": {
                 "type": "number",
-                "format": "float",
+                "format": "google-double",
                 "description": "The Y coordinate of the upper left corner of the cropping area in the background image. This is a value in the closed range of 0 to 1. This value represents the vertical distance from the top side of the entire image to the top side of the cropping area divided by the height of the entire image."
               }
             },

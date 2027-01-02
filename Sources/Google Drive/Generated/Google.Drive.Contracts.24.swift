@@ -4,6 +4,9 @@ public import Form
 import Form_IETF_RFC_3339
 public import Form_Macros
 public import Google_Drive_Types
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import HTTP
 import HTTP_Router_Form
 public import HTTP_Router_Interface
@@ -324,13 +327,13 @@ extension GoogleDriveContracts.API.Drives.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BackgroundImageFile: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var width: Double?
+        public var width: Google.ProtocolBuffers.Floating?
         @Named("xCoordinate")
-        public var xCoordinate: Double?
+        public var xCoordinate: Google.ProtocolBuffers.Floating?
         @Named("yCoordinate")
-        public var yCoordinate: Double?
+        public var yCoordinate: Google.ProtocolBuffers.Floating?
 
-        public init(id: String? = nil, width: Double? = nil, xCoordinate: Double? = nil, yCoordinate: Double? = nil) {
+        public init(id: String? = nil, width: Google.ProtocolBuffers.Floating? = nil, xCoordinate: Google.ProtocolBuffers.Floating? = nil, yCoordinate: Google.ProtocolBuffers.Floating? = nil) {
             self.id = id
             self.width = width
             self.xCoordinate = xCoordinate
@@ -471,13 +474,13 @@ extension GoogleDriveContracts.API.Drives.Request.Update {
     @Coded(keys: .snake, nulls: .omitted)
     public struct BackgroundImageFile: Hashable, Sendable, JSON.Coded {
         public var id: String?
-        public var width: Double?
+        public var width: Google.ProtocolBuffers.Floating?
         @Named("xCoordinate")
-        public var xCoordinate: Double?
+        public var xCoordinate: Google.ProtocolBuffers.Floating?
         @Named("yCoordinate")
-        public var yCoordinate: Double?
+        public var yCoordinate: Google.ProtocolBuffers.Floating?
 
-        public init(id: String? = nil, width: Double? = nil, xCoordinate: Double? = nil, yCoordinate: Double? = nil) {
+        public init(id: String? = nil, width: Google.ProtocolBuffers.Floating? = nil, xCoordinate: Google.ProtocolBuffers.Floating? = nil, yCoordinate: Google.ProtocolBuffers.Floating? = nil) {
             self.id = id
             self.width = width
             self.xCoordinate = xCoordinate

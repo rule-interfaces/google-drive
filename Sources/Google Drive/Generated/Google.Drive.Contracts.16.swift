@@ -5,6 +5,9 @@ import Form_IETF_RFC_3339
 import Form_IETF_RFC_4648
 public import Form_Macros
 public import Google_Drive_Types
+public import Google_Protocol_Buffers
+import Google_Protocol_Buffers_Form
+import Google_Protocol_Buffers_JSON
 public import HTTP
 import HTTP_Router
 import HTTP_Router_Form
@@ -1343,11 +1346,11 @@ extension GoogleDriveContracts.API.Files.Request.Copy.ContentHints {
 extension GoogleDriveContracts.API.Files.Request.Copy.ImageMediaMetadata {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Location: Hashable, Sendable, JSON.Coded {
-        public var altitude: Double?
-        public var latitude: Double?
-        public var longitude: Double?
+        public var altitude: Google.ProtocolBuffers.Floating?
+        public var latitude: Google.ProtocolBuffers.Floating?
+        public var longitude: Google.ProtocolBuffers.Floating?
 
-        public init(altitude: Double? = nil, latitude: Double? = nil, longitude: Double? = nil) {
+        public init(altitude: Google.ProtocolBuffers.Floating? = nil, latitude: Google.ProtocolBuffers.Floating? = nil, longitude: Google.ProtocolBuffers.Floating? = nil) {
             self.altitude = altitude
             self.latitude = latitude
             self.longitude = longitude
@@ -1566,7 +1569,7 @@ extension GoogleDriveContracts.API.Files.Request.Copy {
 extension GoogleDriveContracts.API.Files.Request.Copy {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ImageMediaMetadata: Hashable, Sendable, JSON.Coded {
-        public var aperture: Double?
+        public var aperture: Google.ProtocolBuffers.Floating?
         @Named("cameraMake")
         public var cameraMake: String?
         @Named("cameraModel")
@@ -1574,22 +1577,22 @@ extension GoogleDriveContracts.API.Files.Request.Copy {
         @Named("colorSpace")
         public var colorSpace: String?
         @Named("exposureBias")
-        public var exposureBias: Double?
+        public var exposureBias: Google.ProtocolBuffers.Floating?
         @Named("exposureMode")
         public var exposureMode: String?
         @Named("exposureTime")
-        public var exposureTime: Double?
+        public var exposureTime: Google.ProtocolBuffers.Floating?
         @Named("flashUsed")
         public var flashUsed: Bool?
         @Named("focalLength")
-        public var focalLength: Double?
+        public var focalLength: Google.ProtocolBuffers.Floating?
         public var height: Int32?
         @Named("isoSpeed")
         public var isoSpeed: Int32?
         public var lens: String?
         public var location: GoogleDriveContracts.API.Files.Request.Copy.ImageMediaMetadata.Location?
         @Named("maxApertureValue")
-        public var maxApertureValue: Double?
+        public var maxApertureValue: Google.ProtocolBuffers.Floating?
         @Named("meteringMode")
         public var meteringMode: String?
         public var rotation: Int32?
@@ -1602,20 +1605,20 @@ extension GoogleDriveContracts.API.Files.Request.Copy {
         public var width: Int32?
 
         public init(
-            aperture: Double? = nil,
+            aperture: Google.ProtocolBuffers.Floating? = nil,
             cameraMake: String? = nil,
             cameraModel: String? = nil,
             colorSpace: String? = nil,
-            exposureBias: Double? = nil,
+            exposureBias: Google.ProtocolBuffers.Floating? = nil,
             exposureMode: String? = nil,
-            exposureTime: Double? = nil,
+            exposureTime: Google.ProtocolBuffers.Floating? = nil,
             flashUsed: Bool? = nil,
-            focalLength: Double? = nil,
+            focalLength: Google.ProtocolBuffers.Floating? = nil,
             height: Int32? = nil,
             isoSpeed: Int32? = nil,
             lens: String? = nil,
             location: GoogleDriveContracts.API.Files.Request.Copy.ImageMediaMetadata.Location? = nil,
-            maxApertureValue: Double? = nil,
+            maxApertureValue: Google.ProtocolBuffers.Floating? = nil,
             meteringMode: String? = nil,
             rotation: Int32? = nil,
             sensor: String? = nil,
@@ -1740,11 +1743,11 @@ extension GoogleDriveContracts.API.Files.Request.Create.ContentHints {
 extension GoogleDriveContracts.API.Files.Request.Create.ImageMediaMetadata {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Location: Hashable, Sendable, JSON.Coded {
-        public var altitude: Double?
-        public var latitude: Double?
-        public var longitude: Double?
+        public var altitude: Google.ProtocolBuffers.Floating?
+        public var latitude: Google.ProtocolBuffers.Floating?
+        public var longitude: Google.ProtocolBuffers.Floating?
 
-        public init(altitude: Double? = nil, latitude: Double? = nil, longitude: Double? = nil) {
+        public init(altitude: Google.ProtocolBuffers.Floating? = nil, latitude: Google.ProtocolBuffers.Floating? = nil, longitude: Google.ProtocolBuffers.Floating? = nil) {
             self.altitude = altitude
             self.latitude = latitude
             self.longitude = longitude
@@ -1963,7 +1966,7 @@ extension GoogleDriveContracts.API.Files.Request.Create {
 extension GoogleDriveContracts.API.Files.Request.Create {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ImageMediaMetadata: Hashable, Sendable, JSON.Coded {
-        public var aperture: Double?
+        public var aperture: Google.ProtocolBuffers.Floating?
         @Named("cameraMake")
         public var cameraMake: String?
         @Named("cameraModel")
@@ -1971,22 +1974,22 @@ extension GoogleDriveContracts.API.Files.Request.Create {
         @Named("colorSpace")
         public var colorSpace: String?
         @Named("exposureBias")
-        public var exposureBias: Double?
+        public var exposureBias: Google.ProtocolBuffers.Floating?
         @Named("exposureMode")
         public var exposureMode: String?
         @Named("exposureTime")
-        public var exposureTime: Double?
+        public var exposureTime: Google.ProtocolBuffers.Floating?
         @Named("flashUsed")
         public var flashUsed: Bool?
         @Named("focalLength")
-        public var focalLength: Double?
+        public var focalLength: Google.ProtocolBuffers.Floating?
         public var height: Int32?
         @Named("isoSpeed")
         public var isoSpeed: Int32?
         public var lens: String?
         public var location: GoogleDriveContracts.API.Files.Request.Create.ImageMediaMetadata.Location?
         @Named("maxApertureValue")
-        public var maxApertureValue: Double?
+        public var maxApertureValue: Google.ProtocolBuffers.Floating?
         @Named("meteringMode")
         public var meteringMode: String?
         public var rotation: Int32?
@@ -1999,20 +2002,20 @@ extension GoogleDriveContracts.API.Files.Request.Create {
         public var width: Int32?
 
         public init(
-            aperture: Double? = nil,
+            aperture: Google.ProtocolBuffers.Floating? = nil,
             cameraMake: String? = nil,
             cameraModel: String? = nil,
             colorSpace: String? = nil,
-            exposureBias: Double? = nil,
+            exposureBias: Google.ProtocolBuffers.Floating? = nil,
             exposureMode: String? = nil,
-            exposureTime: Double? = nil,
+            exposureTime: Google.ProtocolBuffers.Floating? = nil,
             flashUsed: Bool? = nil,
-            focalLength: Double? = nil,
+            focalLength: Google.ProtocolBuffers.Floating? = nil,
             height: Int32? = nil,
             isoSpeed: Int32? = nil,
             lens: String? = nil,
             location: GoogleDriveContracts.API.Files.Request.Create.ImageMediaMetadata.Location? = nil,
-            maxApertureValue: Double? = nil,
+            maxApertureValue: Google.ProtocolBuffers.Floating? = nil,
             meteringMode: String? = nil,
             rotation: Int32? = nil,
             sensor: String? = nil,
@@ -2126,11 +2129,11 @@ extension GoogleDriveContracts.API.Files.Request.Update.ContentHints {
 extension GoogleDriveContracts.API.Files.Request.Update.ImageMediaMetadata {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Location: Hashable, Sendable, JSON.Coded {
-        public var altitude: Double?
-        public var latitude: Double?
-        public var longitude: Double?
+        public var altitude: Google.ProtocolBuffers.Floating?
+        public var latitude: Google.ProtocolBuffers.Floating?
+        public var longitude: Google.ProtocolBuffers.Floating?
 
-        public init(altitude: Double? = nil, latitude: Double? = nil, longitude: Double? = nil) {
+        public init(altitude: Google.ProtocolBuffers.Floating? = nil, latitude: Google.ProtocolBuffers.Floating? = nil, longitude: Google.ProtocolBuffers.Floating? = nil) {
             self.altitude = altitude
             self.latitude = latitude
             self.longitude = longitude
@@ -2349,7 +2352,7 @@ extension GoogleDriveContracts.API.Files.Request.Update {
 extension GoogleDriveContracts.API.Files.Request.Update {
     @Coded(keys: .snake, nulls: .omitted)
     public struct ImageMediaMetadata: Hashable, Sendable, JSON.Coded {
-        public var aperture: Double?
+        public var aperture: Google.ProtocolBuffers.Floating?
         @Named("cameraMake")
         public var cameraMake: String?
         @Named("cameraModel")
@@ -2357,22 +2360,22 @@ extension GoogleDriveContracts.API.Files.Request.Update {
         @Named("colorSpace")
         public var colorSpace: String?
         @Named("exposureBias")
-        public var exposureBias: Double?
+        public var exposureBias: Google.ProtocolBuffers.Floating?
         @Named("exposureMode")
         public var exposureMode: String?
         @Named("exposureTime")
-        public var exposureTime: Double?
+        public var exposureTime: Google.ProtocolBuffers.Floating?
         @Named("flashUsed")
         public var flashUsed: Bool?
         @Named("focalLength")
-        public var focalLength: Double?
+        public var focalLength: Google.ProtocolBuffers.Floating?
         public var height: Int32?
         @Named("isoSpeed")
         public var isoSpeed: Int32?
         public var lens: String?
         public var location: GoogleDriveContracts.API.Files.Request.Update.ImageMediaMetadata.Location?
         @Named("maxApertureValue")
-        public var maxApertureValue: Double?
+        public var maxApertureValue: Google.ProtocolBuffers.Floating?
         @Named("meteringMode")
         public var meteringMode: String?
         public var rotation: Int32?
@@ -2385,20 +2388,20 @@ extension GoogleDriveContracts.API.Files.Request.Update {
         public var width: Int32?
 
         public init(
-            aperture: Double? = nil,
+            aperture: Google.ProtocolBuffers.Floating? = nil,
             cameraMake: String? = nil,
             cameraModel: String? = nil,
             colorSpace: String? = nil,
-            exposureBias: Double? = nil,
+            exposureBias: Google.ProtocolBuffers.Floating? = nil,
             exposureMode: String? = nil,
-            exposureTime: Double? = nil,
+            exposureTime: Google.ProtocolBuffers.Floating? = nil,
             flashUsed: Bool? = nil,
-            focalLength: Double? = nil,
+            focalLength: Google.ProtocolBuffers.Floating? = nil,
             height: Int32? = nil,
             isoSpeed: Int32? = nil,
             lens: String? = nil,
             location: GoogleDriveContracts.API.Files.Request.Update.ImageMediaMetadata.Location? = nil,
-            maxApertureValue: Double? = nil,
+            maxApertureValue: Google.ProtocolBuffers.Floating? = nil,
             meteringMode: String? = nil,
             rotation: Int32? = nil,
             sensor: String? = nil,
