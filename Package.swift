@@ -148,6 +148,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Google Drive"),
                 .target(name: "Google Drive Test Support"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
             ]
         ),
     ],
